@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gbread – hry a weby</title>
+<meta name="description" content="Hry a weby, které gbread vytváří s Claudem.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 27V15C0 12 3 5 10 5h12c7 0 10 7 5 10v12z' fill='%23b4581a'/%3E%3Cpath d='M8 24V14c-4-2-2-6 2-6h12c4 0 6 4 2 6v10z' fill='%23ffe3a8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffc42e,#2a1509);--ink:light-dark(#2a1206,#ffe9c2);--card:light-dark(#fff6e0,#40220f);--hot:light-dark(#b3260e,#ffb52e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 "Baloo 2","Trebuchet MS",sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-top:28px}
+h1{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1;margin:0}
+header p{margin:6px 0 24px;font-size:19px}
+header svg{width:clamp(120px,24vw,250px);flex:none;display:block}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+li:first-child{grid-column:1/-1}
+a{color:inherit}
+li a{display:flex;flex-direction:column;height:100%;background:var(--card);border-radius:18px;overflow:hidden;text-decoration:none;transition:transform .15s}
+li a:hover{transform:translateY(-4px)}
+a:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+.pic{aspect-ratio:16/10;background:#6b2f10;color:#ffe3a8;display:grid;place-items:center;overflow:hidden;font-size:30px;font-weight:800;line-height:1.05;text-align:center}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic span{padding:16px;overflow-wrap:anywhere}
+.txt{padding:16px 20px 20px}
+h2{font-size:25px;font-weight:700;line-height:1.1;margin:0 0 6px}
+.txt p{margin:0}
+time{display:block;margin-top:8px;font-size:15px;color:var(--hot);font-weight:700}
+footer{padding-block:36px}
+@media(min-width:680px){li:first-child a{flex-direction:row;align-items:stretch}li:first-child .pic{flex:0 0 62%}li:first-child .txt{align-self:center;padding:28px}li:first-child h2{font-size:clamp(32px,4.5vw,52px);overflow-wrap:anywhere}}
+@media(max-width:900px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){ul{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){li a{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div><h1>gbread</h1><p>Moje hry a weby vytvořené s Claudem</p></div>
+<svg viewBox="0 0 250 130" aria-hidden="true"><path d="M8 130V72C-6 30 34 8 78 8h96c50 0 82 26 66 64v58z" fill="#9c4714"/><path d="M8 130V72C-6 30 34 8 78 8h66c50 0 72 26 56 64v58z" fill="#c96a1f"/><path d="M24 130V68C10 38 44 22 80 22h60c38 0 58 18 46 46v62z" fill="#ffe3a8"/><g fill="#eebf73"><ellipse cx="66" cy="60" rx="9" ry="6"/><ellipse cx="112" cy="46" rx="6" ry="4"/><ellipse cx="146" cy="72" rx="10" ry="6"/><ellipse cx="92" cy="92" rx="7" ry="5"/><ellipse cx="50" cy="106" rx="5" ry="4"/><ellipse cx="140" cy="110" rx="6" ry="4"/></g></svg>
+</header>
+<main><ul id="list"></ul></main>
+<footer><a href="https://github.com/gbread">GitHub</a></footer>
+<script>
+{
+// Nové stránky se doplní samy: každý veřejný repozitář s GitHub Pages založený od SINCE.
+// Web s <meta name="robots" content="noindex"> se nezobrazí. Obrázek: img/<repozitář>.jpg (nepovinný).
+const USER='gbread', SINCE='2026-12-13';
+const known=[
+ ['oddeleni-0','2026-12-23','Oddělení 0','Kooperativní hororová hra v prohlížeči pro 1 až 4 hráče.'],
+ ['midi-piano','2026-12-17','MIDI Piano & Drums','Klavír a bicí v prohlížeči. Hraje se na MIDI klávesy i na klávesnici počítače.'],
+ ['hladova-priserka','2026-12-17','Hladová příšerka','3D hra pro děti: příšerka jí, roste a nakonec spořádá celé město.'],
+ ['sachy','2026-12-16','Šachový trenažér','Šachy proti počítači i lidem a 30 tréninkových her pro děti a začátečníky.'],
+ ['grand-turek-auto','2026-12-13','Grand Turek Auto','Arkádová jízda G-vagonem centrem Prahy při pohledu shora. Parodie.'],
+ ['bez-komentare','2026-12-13','Bez komentáře!','Satirická plošinovka o útěku před novináři.'],
+ ['from-our-oven','2026-12-13','From Our Oven','Domácí filipínské pečivo a návrhář dortů na přání.']
+].map(([name,date,title,text])=>({name,date,title,text}));
+const list=document.getElementById('list');
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+const card=s=>{
+ const li=el('li'),a=el('a'),pic=el('div','pic'),txt=el('div','txt'),img=el('img'),t=el('time','',new Date(s.date+'T12:00').toLocaleDateString('cs-CZ'));
+ a.href=`/${encodeURIComponent(s.name)}/`;t.dateTime=s.date;
+ img.alt='';img.onerror=()=>pic.replaceChildren(el('span','',s.title));img.src=`img/${encodeURIComponent(s.name)}.jpg`;
+ pic.append(img);txt.append(el('h2','',s.title));if(s.text)txt.append(el('p','',s.text));txt.append(t);a.append(pic,txt);li.append(a);return li};
+const render=sites=>list.replaceChildren(...sites.map(card));
+const repos=async()=>{
+ try{const c=JSON.parse(localStorage.getItem('repos'));if(c&&Date.now()-c.at<6e5)return c.data}catch{}
+ const data=[];
+ for(let page=1;;page++){
+  const r=await fetch(`https://api.github.com/users/${USER}/repos?sort=created&per_page=100&page=${page}`);
+  if(!r.ok)throw Error(r.status);
+  const part=await r.json();
+  data.push(...part.filter(x=>x.has_pages&&!x.fork&&x.created_at>=SINCE&&x.name!==USER+'.github.io').map(x=>({name:x.name,date:x.created_at.slice(0,10),text:x.description||''})));
+  if(part.length<100||part.at(-1).created_at<SINCE)break;
+ }
+ try{localStorage.setItem('repos',JSON.stringify({at:Date.now(),data}))}catch{}
+ return data};
+const check=async s=>{
+ try{const r=await fetch(`/${encodeURIComponent(s.name)}/`);if(!r.ok)return null;
+  const d=new DOMParser().parseFromString(await r.text(),'text/html');
+  if(/noindex/i.test(d.querySelector('meta[name="robots" i]')?.content||''))return null;
+  return {...s,title:d.title.trim()||s.name}}catch{return null}};
+render(known);
+repos().then(async data=>{
+ const live=new Set(data.map(x=>x.name)),have=new Set(known.map(x=>x.name));
+ const fresh=(await Promise.all(data.filter(x=>!have.has(x.name)).map(check))).filter(Boolean);
+ const keep=known.filter(x=>live.has(x.name));
+ if(fresh.length||keep.length<known.length)render([...fresh,...keep].sort((a,b)=>b.date.localeCompare(a.date)));
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
